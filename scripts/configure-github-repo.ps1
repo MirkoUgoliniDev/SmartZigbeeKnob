@@ -36,8 +36,8 @@ Change the settings that differ. Without it the script only reports.
 owner/name of the repository. Default: read from the 'origin' remote.
 
 .EXAMPLE
-powershell -ExecutionPolicy Bypass -File .\configure-github-repo.ps1
-powershell -ExecutionPolicy Bypass -File .\configure-github-repo.ps1 -Apply
+powershell -ExecutionPolicy Bypass -File .\scripts\configure-github-repo.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\configure-github-repo.ps1 -Apply
 #>
 param(
     [switch]$Apply,
@@ -45,7 +45,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$Root = $PSScriptRoot   # the script lives in the repository root
+$Root = Split-Path $PSScriptRoot -Parent   # the script lives in scripts/, the repository is one level up
 
 #: Branches protected against force push and deletion.
 $ProtectedBranches = @('main')

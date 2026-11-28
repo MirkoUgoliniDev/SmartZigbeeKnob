@@ -39,7 +39,7 @@ Se cambia un pin cambiano insieme `Firmware/main/Kconfig.projbuild`, `PCB/genera
 - Prossimi passi: ordine a JLCPCB (README, sezione "Ordinare"), stampa di prova dei 4 STL con prova del cavo
   USB-C nella feritoia, test su hardware (flash dalla USB-C, consumi con PPK2 su J4/JP1, sleep, LED a 3,3 V).
 - Attenzione: se KiCad era aperto, chiuderlo senza salvare e riaprirlo (regola `min_hole_clearance` 0,19).
-- Repo GitHub: MirkoUgoliniDev/SmartZigbeeKnob (una sola repo per le tre parti). `configure-github-repo.ps1` in radice
+- Repo GitHub: MirkoUgoliniDev/SmartZigbeeKnob (una sola repo per le tre parti). `scripts/configure-github-repo.ps1`
   controlla (e con `-Apply` impone) le protezioni del repository: branch main, tag di rilascio, secret scanning,
   Dependabot, CodeQL, Actions. Tag previsti: `fw-v*`, `pcb-v*` (ordine JLCPCB), `case-v*` (stampa).
 - La memoria di Claude di questo progetto sta in `C:\Users\mirko\.claude\projects\C--Lavori-ESP-IDF-SmartZigbeeKnob\memory\`.
