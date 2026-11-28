@@ -1,0 +1,38 @@
+# --- Firmware (ESP-IDF): si rigenera tutto da sdkconfig.defaults e idf_component.yml
+Firmware/build/
+Firmware/managed_components/
+Firmware/sdkconfig
+Firmware/sdkconfig.old
+Firmware/dependencies.lock
+
+# --- PCB (KiCad): backup, rapporti e Gerber sciolti (resta lo zip per JLCPCB)
+PCB/*.kicad_pcb.bak
+PCB/*.kicad_sch.bak
+PCB/*-backups/
+PCB/*.kicad_prl
+PCB/_prova*
+PCB/fp-info-cache
+PCB/drc.json
+PCB/erc.json
+PCB/erc.rpt
+PCB/*.ses
+PCB/gerber/*.gbr
+PCB/gerber/*.drl
+PCB/gerber/*.gbrjob
+PCB/tools/
+PCB/scripts/probe*.py
+PCB/scripts/lcsc_candidati.json
+
+# --- Case (FreeCAD): backup, cache, STL (30 MB, si rigenerano con genera_contenitore.py)
+Case/*.FCBak
+Case/*.FCStd1
+Case/__pycache__/
+Case/esporta_tavola.log
+Case/*.stl
+Case/*.dxf
+
+# --- vari
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store

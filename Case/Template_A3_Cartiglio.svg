@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Foglio A3 orizzontale con cornice e cartiglio, per TechDraw (campi freecad:editable compilati dagli script) -->
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:freecad="http://www.freecad.org/wiki/index.php?title=Svg_Namespace"
+     width="420mm" height="297mm" viewBox="0 0 420 297">
+  <g fill="none" stroke="#000000" stroke-linecap="square">
+    <rect x="10" y="10" width="400" height="277" stroke-width="0.7"/>
+    <rect x="5" y="5" width="410" height="287" stroke-width="0.25"/>
+    <!-- tacche di centratura -->
+    <path d="M210 5 V10 M210 287 V292 M5 148.5 H10 M410 148.5 H415" stroke-width="0.5"/>
+    <!-- cartiglio -->
+    <rect x="230" y="245" width="180" height="42" stroke-width="0.7"/>
+    <path d="M230 259 H410 M230 271 H410" stroke-width="0.35"/>
+    <path d="M340 259 V271" stroke-width="0.35"/>
+    <path d="M262 271 V287 M300 271 V287 M330 271 V287 M370 271 V287" stroke-width="0.35"/>
+  </g>
+  <g font-family="osifont, 'DejaVu Sans', sans-serif" fill="#000000">
+    <text x="232" y="249" font-size="2.2">TITOLO</text>
+    <text x="232" y="262.5" font-size="2.2">PARTE</text>
+    <text x="342" y="262.5" font-size="2.2">CODICE</text>
+    <text x="232" y="274.5" font-size="2.2">SCALA</text>
+    <text x="264" y="274.5" font-size="2.2">DATA</text>
+    <text x="302" y="274.5" font-size="2.2">FOGLIO</text>
+    <text x="332" y="274.5" font-size="2.2">AUTORE</text>
+    <text x="372" y="274.5" font-size="2.2">MATERIALE</text>
+    <text freecad:editable="TITOLO" x="234" y="256" font-size="5.5"><tspan>Titolo</tspan></text>
+    <text freecad:editable="PARTE" x="234" y="268.5" font-size="4.5"><tspan>Parte</tspan></text>
+    <text freecad:editable="CODICE" x="344" y="268.5" font-size="4.5"><tspan>Codice</tspan></text>
+    <text freecad:editable="SCALA" x="234" y="283" font-size="4.5"><tspan>1:1</tspan></text>
+    <text freecad:editable="DATA" x="264" y="283" font-size="3.8"><tspan>gg/mm/aaaa</tspan></text>
+    <text freecad:editable="FOGLIO" x="302" y="283" font-size="4.5"><tspan>1/1</tspan></text>
+    <text freecad:editable="AUTORE" x="332" y="283" font-size="3.8"><tspan>Autore</tspan></text>
+    <text freecad:editable="MATERIALE" x="372" y="283" font-size="3.8"><tspan>Materiale</tspan></text>
+  </g>
+</svg>

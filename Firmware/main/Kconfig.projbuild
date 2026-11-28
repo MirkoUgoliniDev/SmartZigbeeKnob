@@ -1,0 +1,172 @@
+menu "Smart Zigbee Knob"
+
+    menu "Pin (scheda custom ESP32-C6-MINI-1)"
+        comment "Push dell'encoder, INT del LIS3DH e USB presente devono stare su GPIO 0-7 (LP) per il risveglio dal deep sleep"
+
+        config KNOB_GPIO_ENC_SW
+            int "Pulsante dell'encoder (push)"
+            range 0 7
+            default 4
+        config KNOB_GPIO_LIS3DH_INT
+            int "LIS3DH INT1 (attivo basso)"
+            range 0 7
+            default 5
+        config KNOB_GPIO_VBAT_ADC
+            int "Ingresso ADC partitore batteria (GPIO0-6)"
+            range 0 6
+            default 6
+        config KNOB_GPIO_ENC_A
+            int "Encoder canale A"
+            range 0 23
+            default 18
+        config KNOB_GPIO_ENC_B
+            int "Encoder canale B"
+            range 0 23
+            default 19
+        config KNOB_GPIO_I2C_SDA
+            int "I2C SDA (LIS3DH)"
+            range 0 23
+            default 20
+        config KNOB_GPIO_I2C_SCL
+            int "I2C SCL (LIS3DH)"
+            range 0 23
+            default 21
+        config KNOB_GPIO_LED_DATA
+            int "Dato del LED indirizzabile SK6812MINI-E"
+            range 0 23
+            default 22
+        config KNOB_GPIO_LED_PWR
+            int "Alimentazione del LED (P-MOS, attivo basso)"
+            range 0 23
+            default 23
+        config KNOB_GPIO_VBUS_DET
+            int "USB presente (partitore da VBUS, sveglia dal letargo)"
+            range 0 7
+            default 7
+        config KNOB_GPIO_CHG_DET
+            int "Stato carica (STAT del MCP73831 tramite partitore)"
+            range 0 23
+            default 14
+        config KNOB_GPIO_BOOT
+            int "Pulsante BOOT (pairing / reset)"
+            range 0 23
+            default 9
+    endmenu
+
+    menu "Encoder"
+        config KNOB_ENC_COUNTS_PER_DETENT
+            int "Fronti per scatto (4 = encoder con impulsi = scatti, es. PEC11R 24/24)"
+            range 1 8
+            default 4
+        config KNOB_ENC_INVERT
+            bool "Inverti il verso di rotazione"
+            default n
+        config KNOB_BRIGHTNESS_STEP
+            int "Passo luminosita' per scatto (1-64)"
+            range 1 64
+            default 8
+        config KNOB_CT_STEP
+            int "Passo temperatura colore per scatto (mired)"
+            range 1 100
+            default 12
+        config KNOB_CT_MIN
+            int "Temperatura colore minima (mired, < massima)"
+            range 0 65535
+            default 153
+        config KNOB_CT_MAX
+            int "Temperatura colore massima (mired)"
+            range 0 65535
+            default 500
+        config KNOB_SEND_INTERVAL_MS
+            int "Intervallo minimo tra due comandi di rotazione (ms)"
+            range 30 500
+            default 80
+        config KNOB_TRANSITION_DS
+            int "Tempo di transizione dei comandi step (decimi di secondo)"
+            range 0 20
+            default 1
+        config KNOB_ACCEL_ENABLE
+            bool "Accelerazione (giri veloci = passi piu' grandi)"
+            default y
+    endmenu
+
+    menu "Gesti della manopola"
+        config KNOB_LONG_PRESS_MS
+            int "Pressione lunga (ms, < pressione per salvare)"
+            range 200 2999
+            default 800
+        config KNOB_STORE_PRESS_MS
+            int "Pressione della manopola per salvare il preset attuale (ms, al rilascio)"
+            range 1000 9999
+            default 3000
+        config KNOB_DOUBLE_CLICK_MS
+            int "Finestra tra i clic (doppio/triplo clic) della manopola (ms)"
+            default 300
+        config KNOB_FACTORY_RESET_MS
+            int "Pressione per reset di fabbrica, encoder o BOOT (ms, > pressione per salvare)"
+            range 3000 60000
+            default 10000
+        config KNOB_SCENE_GROUP_ID
+            int "Group ID usato per le scene dei preset (0 = nessun gruppo)"
+            range 0 65535
+            default 0
+    endmenu
+
+    menu "Risparmio energetico"
+        config KNOB_ACTIVE_HOLD_MS
+            int "Tempo di veglia dopo l'ultimo movimento/tasto prima del light sleep (ms)"
+            default 1500
+        config KNOB_DEEP_SLEEP_ENABLE
+            bool "Letargo (deep sleep) dopo un periodo di inattivita'"
+            default y
+        config KNOB_DEEP_SLEEP_AFTER_S
+            int "Inattivita' prima del letargo (s)"
+            depends on KNOB_DEEP_SLEEP_ENABLE
+            default 600
+        config KNOB_MOTION_WAKE_TIMEOUT_S
+            int "Dopo un risveglio da movimento senza tocchi, torna in letargo dopo (s)"
+            depends on KNOB_DEEP_SLEEP_ENABLE
+            default 60
+        config KNOB_PERIODIC_WAKE_H
+            int "Risveglio periodico per batteria/keep-alive (ore, 0 = mai)"
+            depends on KNOB_DEEP_SLEEP_ENABLE
+            range 0 48
+            default 6
+        config KNOB_PAIRING_TIMEOUT_S
+            int "Tempo massimo di ricerca rete prima del letargo (s)"
+            depends on KNOB_DEEP_SLEEP_ENABLE
+            default 180
+        config KNOB_ZB_KEEP_ALIVE_MS
+            int "Intervallo di poll verso il parent Zigbee (ms)"
+            default 7500
+    endmenu
+
+    menu "Sensore di movimento LIS3DH"
+        config KNOB_LIS3DH_ENABLE
+            bool "Usa LIS3DH per svegliare dal letargo"
+            default y
+        config KNOB_LIS3DH_THRESHOLD
+            int "Soglia (1 LSB = 16 mg a +/-2 g)"
+            depends on KNOB_LIS3DH_ENABLE
+            range 1 127
+            default 4
+        config KNOB_VIBRATION_SWITCH_FALLBACK
+            bool "Se il LIS3DH non risponde, usa un sensore a vibrazione (SW-18010P) sullo stesso pin"
+            depends on KNOB_LIS3DH_ENABLE
+            default n
+    endmenu
+
+    menu "LED di stato"
+        config KNOB_LED_BRIGHTNESS
+            int "Luminosita' massima (1-255, basso = meno consumo e meno abbagliante)"
+            range 1 255
+            default 40
+    endmenu
+
+    menu "Batteria"
+        config KNOB_VBAT_DIVIDER_X100
+            int "Rapporto partitore x100 (1M/1M = 200)"
+            default 200
+    endmenu
+
+endmenu

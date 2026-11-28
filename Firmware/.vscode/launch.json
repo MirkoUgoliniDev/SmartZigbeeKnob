@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ESP32-C6 Debug (USB-JTAG, OpenOCD + gdb)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/smart_zigbee_knob.elf",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [],
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "C:/Espressif/tools/riscv32-esp-elf-gdb/17.1_20260402/riscv32-esp-elf-gdb/bin/riscv32-esp-elf-gdb.exe",
+      "miDebuggerServerAddress": "localhost:3333",
+      "preLaunchTask": "OpenOCD (USB-JTAG C6)",
+      "setupCommands": [
+        { "description": "Enable pretty-printing for gdb", "text": "-enable-pretty-printing", "ignoreFailures": true },
+        { "text": "set remotetimeout 20" },
+        { "text": "monitor reset halt" },
+        { "text": "maintenance flush register-cache" },
+        { "text": "thb app_main" }
+      ]
+    }
+  ]
+}

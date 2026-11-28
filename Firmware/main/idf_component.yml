@@ -1,0 +1,9 @@
+## IDF Component Manager Manifest File
+dependencies:
+  # Serie 1.6.x: API stabile, la stessa degli altri progetti Zigbee in C:\Lavori\ESP-IDF\Zigbee
+  espressif/esp-zboss-lib: "~1.6.9"
+  espressif/esp-zigbee-lib: "~1.6.9"
+  # LED di stato indirizzabile SK6812 (driver RMT)
+  espressif/led_strip: "^3.1.1"
+  idf:
+    version: ">=5.3.0"

@@ -1,0 +1,22 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "buttons.c"
+        "input.c"
+        "power.c"
+        "lis3dh.c"
+        "battery.c"
+        "led.c"
+        "zb_knob.c"
+    INCLUDE_DIRS "."
+    REQUIRES
+        nvs_flash
+        esp_driver_gpio
+        esp_driver_pcnt
+        esp_driver_i2c
+        esp_adc
+        esp_pm
+        esp_timer
+        esp_hw_support
+        led_strip
+)

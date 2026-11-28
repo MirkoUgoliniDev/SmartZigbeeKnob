@@ -1,0 +1,53 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "shell": {
+      "executable": "pwsh.exe",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ". C:/Espressif/tools/Microsoft.v6.1.PowerShell_profile.ps1 | Out-Null;"]
+    },
+    "cwd": "${workspaceFolder}"
+  },
+  "tasks": [
+    {
+      "label": "IDF Build",
+      "type": "shell",
+      "command": "idf.py build",
+      "problemMatcher": "$gcc",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "IDF Fullclean + Build",
+      "type": "shell",
+      "command": "idf.py fullclean; idf.py build",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "IDF Flash Monitor",
+      "type": "shell",
+      "command": "idf.py -p ${config:idf.port} flash monitor",
+      "problemMatcher": []
+    },
+    {
+      "label": "IDF Monitor",
+      "type": "shell",
+      "command": "idf.py -p ${config:idf.port} monitor",
+      "problemMatcher": []
+    },
+    {
+      "label": "IDF Erase + Flash (azzera anche l'associazione Zigbee)",
+      "type": "shell",
+      "command": "idf.py -p ${config:idf.port} erase-flash flash monitor",
+      "problemMatcher": []
+    },
+    {
+      "label": "OpenOCD (USB-JTAG C6)",
+      "type": "shell",
+      "command": "openocd -f board/esp32c6-builtin.cfg",
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": { "regexp": "^(Error|Warn):.*$", "severity": 1, "message": 0 },
+        "background": { "activeOnStart": true, "beginsPattern": "Open On-Chip Debugger", "endsPattern": "Listening on port 3333" }
+      }
+    }
+  ]
+}

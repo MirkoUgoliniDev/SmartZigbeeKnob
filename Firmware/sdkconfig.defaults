@@ -1,0 +1,56 @@
+#
+# Smart Zigbee Knob - ESP32-C6 (modulo ESP32-C6-MINI-1), Zigbee Sleepy End Device a batteria
+#
+CONFIG_IDF_TARGET="esp32c6"
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+
+# Partizioni
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_OFFSET=0x8000
+CONFIG_PARTITION_TABLE_MD5=y
+
+# mbedTLS (come negli esempi Espressif Zigbee)
+CONFIG_MBEDTLS_HARDWARE_AES=n
+CONFIG_MBEDTLS_HARDWARE_MPI=n
+CONFIG_MBEDTLS_HARDWARE_SHA=n
+CONFIG_MBEDTLS_CMAC_C=y
+CONFIG_MBEDTLS_SSL_PROTO_DTLS=y
+CONFIG_MBEDTLS_KEY_EXCHANGE_ECJPAKE=y
+CONFIG_MBEDTLS_ECJPAKE_C=y
+
+# Zigbee: End Device, radio nativa
+CONFIG_ZB_ENABLED=y
+CONFIG_ZB_ZED=y
+CONFIG_ZB_RADIO_NATIVE=y
+
+# Light sleep automatico (Sleepy End Device)
+CONFIG_PM_ENABLE=y
+CONFIG_FREERTOS_USE_TICKLESS_IDLE=y
+CONFIG_IEEE802154_SLEEP_ENABLE=y
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESP_SLEEP_POWER_DOWN_FLASH=y
+CONFIG_ESP_PHY_MAC_BB_PD=y
+# Il dominio periferiche resta acceso: cosi' TUTTI i GPIO possono svegliare il chip
+# dal light sleep (encoder, pulsanti). Vedi README, sezione consumi.
+# CONFIG_PM_POWER_DOWN_PERIPHERAL_IN_LIGHT_SLEEP is not set
+
+# ISR di risveglio: funzioni GPIO in IRAM
+CONFIG_GPIO_CTRL_FUNC_IN_IRAM=y
+
+# Avvio veloce dal deep sleep
+CONFIG_BOOTLOADER_SKIP_VALIDATE_IN_DEEP_SLEEP=y
+CONFIG_BOOTLOADER_LOG_LEVEL_WARN=y
+
+# Console sulla USB-C nativa (USB Serial/JTAG)
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+# Con la USB collegata al PC non va in light sleep (log stabili)
+CONFIG_USJ_NO_AUTO_LS_ON_CONNECTION=y
+
+# Build di rilascio per dispositivo a batteria: codice piu' compatto (meno flash letta, meno tempo sveglio)
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+# Il tick del LED (esp_timer) crea/distrugge il driver RMT: margine di stack in piu'
+CONFIG_ESP_TIMER_TASK_STACK_SIZE=4096
+# GPIO23 (LED_PWR) viene rilasciato in light sleep: il P-MOS resta spento grazie al pull-up esterno da 100k

@@ -1,0 +1,12 @@
+* text=auto
+*.png binary
+*.pdf binary
+*.FCStd binary
+*.step -text
+*.STEP -text
+*.kicad_pcb -text
+*.kicad_sch -text
+*.kicad_pro -text
+*.svg -text
+*.zip binary
+*.jar binary
