@@ -1,4 +1,6 @@
-"""Monta il video LinkedIn (1280x720, 24 fps, MP4) dai fotogrammi in video/frames_pcb e video/frames_case:
+"""Monta il video LinkedIn (poi comprimerlo con ffmpeg di imageio-ffmpeg, da ~70 MB a ~4 MB:
+  ffmpeg -i video/originale.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an smart_zigbee_knob_linkedin.mp4)
+Monta il video LinkedIn (1280x720, 24 fps, MP4) dai fotogrammi in video/frames_pcb e video/frames_case:
 titolo -> giro del PCB -> montaggio del contenitore -> giro del contenitore -> chiusura con il link.
 Uso: python monta_video.py   (Python di sistema: ha OpenCV; Pillow dal Python di KiCad non serve)
 Fotogrammi: PCB da kicad-cli (vedi README del progetto), contenitore da Case/render_video.py."""
