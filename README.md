@@ -238,3 +238,16 @@ mode: single
 | `Firmware/zigbee2mqtt/smart_zigbee_knob.mjs` | external Zigbee2MQTT converter |
 
 Source code comments and the project's working documents are in Italian.
+
+## License
+
+Open source and open hardware:
+
+| Part | License |
+|---|---|
+| Firmware (`Firmware/`) and scripts | [MIT](LICENSE) |
+| Hardware: schematic, PCB, enclosure (`PCB/`, `Case/`) | [CERN-OHL-P v2](LICENSE-HARDWARE) (permissive open hardware) |
+| Documentation, drawings and renders | [CC BY 4.0](LICENSE-DOCS) |
+
+Third-party libraries, KiCad library parts and vendor 3D models keep their own terms: see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Copyright (c) 2026 Mirko Ugolini.

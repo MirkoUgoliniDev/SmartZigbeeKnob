@@ -43,4 +43,7 @@ Se cambia un pin cambiano insieme `Firmware/main/Kconfig.projbuild`, `PCB/genera
 - Repo GitHub: MirkoUgoliniDev/SmartZigbeeKnob (una sola repo per le tre parti). `scripts/configure-github-repo.ps1`
   controlla (e con `-Apply` impone) le protezioni del repository: branch main, tag di rilascio, secret scanning,
   Dependabot, CodeQL, Actions. Tag previsti: `fw-v*`, `pcb-v*` (ordine JLCPCB), `case-v*` (stampa).
+- Licenze (open source + open hardware, scelte il 28/11): MIT per firmware e script (`LICENSE`), CERN-OHL-P v2 per
+  PCB e Case (`LICENSE-HARDWARE`), CC BY 4.0 per docs e render (`LICENSE-DOCS`); terzi in `THIRD_PARTY_NOTICES.md`.
+  Ogni nuovo file di terzi (modelli 3D, librerie) va aggiunto alle notices.
 - La memoria di Claude di questo progetto sta in `C:\Users\mirko\.claude\projects\C--Lavori-ESP-IDF-SmartZigbeeKnob\memory\`.

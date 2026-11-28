@@ -240,3 +240,16 @@ mode: single
 | `Firmware/main/led.c` | LED SK6812: animazioni, stato carica, alimentazione solo quando acceso |
 | `Firmware/main/Kconfig.projbuild` | tutti i parametri (pin, passi, tempi, soglie) |
 | `Firmware/zigbee2mqtt/smart_zigbee_knob.mjs` | convertitore esterno Zigbee2MQTT |
+
+## Licenza
+
+Software libero e hardware aperto:
+
+| Parte | Licenza |
+|---|---|
+| Firmware (`Firmware/`) e script | [MIT](LICENSE) |
+| Hardware: schema, PCB, contenitore (`PCB/`, `Case/`) | [CERN-OHL-P v2](LICENSE-HARDWARE) (open hardware permissiva) |
+| Documentazione, tavole e render | [CC BY 4.0](LICENSE-DOCS) |
+
+Librerie di terzi, parti delle librerie KiCad e modelli 3D dei produttori restano con i loro termini:
+vedi [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Copyright (c) 2026 Mirko Ugolini.
