@@ -1,0 +1,20 @@
+One knob. No app, no cloud, no screen. Just turn it and the lights follow.
+
+I designed a battery-powered Zigbee rotary controller from scratch, and I'm releasing the whole thing as open source and open hardware: firmware, PCB and enclosure.
+
+What's inside:
+• ESP32-C6 module on a custom Ø60 mm round board, 49 parts assembled by JLCPCB on one side
+• LiPo charged over USB-C, reverse-polarity protection, a dedicated header to measure current with a Nordic PPK2
+• An accelerometer wakes it up when you touch it, so by the time you turn the knob it is already awake
+• Reverse-mounted RGB LED: the light goes through a hole in the PCB and up a light pipe in the lid
+• Gestures instead of buttons: turn, press-and-turn for colour temperature, triple-click for presets, hold to store a scene
+• Zigbee bindings: it talks to the lights directly, Home Assistant can be off
+
+Firmware in ESP-IDF, board in KiCad 10, enclosure fully parametric in FreeCAD. Everything verified (ERC 0, DRC 0, zero interferences between PCB and case) and ready to order.
+
+Licensed MIT + CERN-OHL-P v2. Schematics, Gerbers, STEP, 3D-printable STLs and the architecture diagrams are all here:
+https://github.com/MirkoUgoliniDev/SmartZigbeeKnob
+
+Next step: boards on order, then real-world battery life numbers measured with the PPK2. I'll share them.
+
+#OpenHardware #OpenSource #Zigbee #ESP32 #KiCad #FreeCAD #HomeAssistant #IoT #EmbeddedSystems #HardwareDesign

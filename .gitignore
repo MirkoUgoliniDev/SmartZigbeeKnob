@@ -37,3 +37,8 @@ __pycache__/
 *.pyc
 Thumbs.db
 .DS_Store
+
+# --- LinkedIn: fotogrammi e video si rigenerano (Case/render_video.py, kicad-cli, docs/linkedin/monta_video.py)
+docs/linkedin/video/
+docs/linkedin/*.mp4
+Case/render_video.log
