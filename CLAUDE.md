@@ -14,7 +14,8 @@ Sleepy End Device: light sleep dopo 1,5 s, letargo (deep sleep) dopo 10 min. Un 
 | `PCB/` | progetto KiCad 10: schema, PCB, bom, gerber, 3d, render, scripts, tools | aprire qui per la scheda: agente kicad-hardware-checker; skill pcb-verifica, pcb-export-jlcpcb; regole hardware |
 | `Case/` | contenitore, guida ottica e pomello in FreeCAD (STEP/STL, tavole) | aprire qui per il contenitore: skill case-rigenera; regole CAD parametrico |
 
-Trasversali: `README.md` (gesti, LED, energia, ordine JLCPCB, flash, Z2M), `docs/HARDWARE.md` (schema a blocchi,
+Trasversali, in inglese (repo pubblica; `README.it.md` e' la copia italiana da tenere allineata): `README.md`
+(gesti, LED, energia, ordine JLCPCB, flash, Z2M), `docs/ARCHITECTURE.md` (diagrammi Mermaid), `docs/HARDWARE.md` (schema a blocchi,
 pinout, BOM, PCB, contenitore, revisioni), `.claude/rules/stile.md` (italiano, parametrico, documenti sempre
 aggiornati, permesso prima di azioni esterne).
 
