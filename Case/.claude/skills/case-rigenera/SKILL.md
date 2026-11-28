@@ -14,7 +14,10 @@ Da questa cartella (`Case/`), con `FC="C:/Program Files/FreeCAD 1.1/bin/freecadc
 3. `"$FC" crea_tavola.py`: stampa `tavole create: 24 quote` (o il numero aggiornato se si aggiungono quote).
 4. `"C:/Program Files/FreeCAD 1.1/bin/freecad.exe" "C:/Lavori/ESP-IDF/SmartZigbeeKnob/Case/esporta_tavola.py"`:
    serve l'interfaccia grafica, si chiude da solo; controlla che i 3 PDF abbiano l'ora corrente.
-5. Aggiornare `../docs/HARDWARE.md` (sezione contenitore) se cambiano parametri o quote.
+5. Render per il README: `freecad.exe render_viste.py` (5 viste in `render/case_*.png`: montato, sotto, lato USB,
+   aperto con PCB, esploso; il PCB viene dallo STEP KiCad senza il pomello segnaposto) poi
+   `"C:/Program Files/KiCad/10.0/bin/python.exe" ritaglia_render.py` (ritaglio e 1200x900).
+6. Aggiornare `../docs/HARDWARE.md` (sezione contenitore) se cambiano parametri o quote.
 
 Output tracciati: `Contenitore.FCStd`, `Contenitore_con_PCB.FCStd`, `Fondo/Coperchio/GuidaOttica/Pomello.step|.stl`,
 `Contenitore_Tavola1_Fondo|2_Coperchio|3_Pomello.pdf|.svg`, `anteprima.png`. Backup `.FCBak` e log vanno cancellati.

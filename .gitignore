@@ -28,6 +28,7 @@ Case/*.FCBak
 Case/*.FCStd1
 Case/__pycache__/
 Case/esporta_tavola.log
+Case/render_viste.log
 Case/*.stl
 Case/*.dxf
 

@@ -19,7 +19,8 @@ Il PCB sta in `../PCB/3d/SmartZigbeeKnob_PCB.step`; il progetto completo in `../
    scala 1:1, quote con riferimento `[alias]` al foglio Parametri (24 quote).
 4. `esporta_tavola.py` con `freecad.exe` (serve l'interfaccia, si chiude da solo) -> `Contenitore_Tavola1_Fondo`,
    `2_Coperchio`, `3_Pomello` in PDF e SVG.
-Skill `/case-rigenera` esegue i 4 passi in ordine.
+5. `render_viste.py` (freecad.exe) + `ritaglia_render.py` (Python di KiCad, ha Pillow) -> `render/case_*.png` per il README.
+Skill `/case-rigenera` esegue i passi in ordine.
 
 ## Regole
 - CAD sempre parametrico: ogni dimensione e' un alias del foglio Parametri e le primitive usano espressioni;

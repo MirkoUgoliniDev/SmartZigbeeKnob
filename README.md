@@ -6,6 +6,44 @@ ESP32-C6-MINI-1 su scheda rotonda Ø60 mm).
 Firmware ESP-IDF, si integra con **Zigbee2MQTT** e **ZHA** e, con i binding, comanda
 le luci anche a Home Assistant spento.
 
+<p align="center">
+  <img src="Case/render/case_montato.png" width="46%" alt="Contenitore montato con pomello">
+  <img src="Case/render/case_esploso.png" width="46%" alt="Vista esplosa: fondo con PCB, coperchio, guida ottica, pomello">
+</p>
+
+| | |
+|:---:|:---:|
+| ![PCB lato componenti](PCB/render/pcb_3d_sotto.png) | ![PCB lato manopola](PCB/render/pcb_3d_sopra.png) |
+| *Lato saldature: modulo ESP32-C6 con antenna sporgente, LiPo, USB-C* | *Lato manopola: encoder PEC11R e foro luce del LED* |
+| ![Modulo ESP32-C6 e alimentazione](PCB/render/pcb_modulo_esp32_dettaglio.png) | ![Contenitore aperto con il PCB](Case/render/case_aperto.png) |
+| *Dettaglio: modulo, LDO, caricatore e protezioni* | *Fondo con PCB montato, torrette e sede batteria* |
+
+**In sintesi**
+- Scheda rotonda Ø60 mm, 2 strati, 49 componenti montati da JLCPCB su un solo lato; encoder a mano.
+- Batteria LiPo 1000 mAh ricaricabile da USB-C (210 mA), protezione contro l'inversione, misura in sede con PPK2.
+- Sleepy End Device: light sleep dopo 1,5 s, letargo dopo 10 min, risveglio al tocco (LIS3DH).
+- LED RGB a montaggio inverso: la luce esce da un foro nel PCB e sale in una guida ottica nel coperchio.
+- Contenitore Ø76 mm in tre pezzi stampati, viti solo dal basso, tutto parametrico in FreeCAD.
+- Diagrammi di architettura (hardware, firmware, Zigbee): [docs/ARCHITETTURA.md](docs/ARCHITETTURA.md).
+
+## Pronto per la produzione
+
+Nella cartella [PCB/](PCB/) c'è tutto quello che serve per far produrre e assemblare la scheda da JLCPCB,
+già verificato (ERC 0, DRC 0, coerenza schema/PCB/firmware 0, una riga CPL per ogni componente):
+
+| File | Uso |
+|---|---|
+| [gerber/SmartZigbeeKnob_gerber.zip](PCB/gerber/SmartZigbeeKnob_gerber.zip) | Gerber 2 strati + fori PTH/NPTH separati, pronto da caricare |
+| [bom/SmartZigbeeKnob_BOM_JLCPCB.csv](PCB/bom/SmartZigbeeKnob_BOM_JLCPCB.csv) | distinta con codici LCSC, 29 righe / 49 componenti, un solo fornitore |
+| [bom/SmartZigbeeKnob_CPL_JLCPCB.csv](PCB/bom/SmartZigbeeKnob_CPL_JLCPCB.csv) | posizioni e rotazioni per l'assemblaggio (lato Bottom) |
+| [SmartZigbeeKnob_schema.pdf](PCB/SmartZigbeeKnob_schema.pdf) | schema elettrico A3 |
+| [3d/SmartZigbeeKnob_PCB.step](PCB/3d/SmartZigbeeKnob_PCB.step) | modello 3D completo con i componenti reali |
+| [SmartZigbeeKnob.kicad_pro](PCB/SmartZigbeeKnob.kicad_pro) | progetto KiCad 10 sorgente |
+
+Assemblaggio su un solo lato, parti Basic tranne 10 Extended, costo componenti circa 11 $ a scheda.
+La procedura passo-passo è in [Ordinare le schede assemblate da JLCPCB](#ordinare-le-schede-assemblate-da-jlcpcb);
+l'encoder (unico THT, lato manopola) si salda a mano.
+
 ## Struttura
 
 | Cartella | Contenuto |
