@@ -11,8 +11,11 @@ Prerequisito: `/pcb-verifica` passata. Da questa cartella:
    poi `python scripts/bom_jlcpcb.py`: toglie JP1 ed **espande gli intervalli** (`C1-C3` → `C1,C2,C3`): senza,
    il traduttore della CPL scarta quei designatori e JLCPCB non monterebbe C1-C3 e Q1-Q3. 29 righe, 49 componenti.
 2. CPL: `kicad-cli pcb export pos --format csv --units mm --side both --use-drill-file-origin -o bom/pos_kicad.csv SmartZigbeeKnob.kicad_pcb`,
-   poi `translate_bom_pnp.py pnp bom/pos_kicad.csv -o bom/SmartZigbeeKnob_CPL_JLCPCB.csv --bom bom/SmartZigbeeKnob_BOM_JLCPCB.csv`
-   (script della skill `kicad-happy:bom`); tutto su lato B tranne SW1 (T). **Controllare che la CPL abbia tante righe
+   poi `python scripts/cpl_jlcpcb.py` (Python di KiCad): scrive `bom/SmartZigbeeKnob_CPL_JLCPCB.csv` con le correzioni per
+   JLCPCB (lato B: 180 - rotazione; SOT-23 +180, SOT-23-5/6 +270; J1 spostato di 1,30 mm verso i pad). **Mai** caricare
+   le rotazioni di KiCad cosi' come sono: U2, U3, U5, U4, LED1, Q3, J1, J2 verrebbero montati girati. Dopo il caricamento
+   controllare nel visore "Component Placements" il pin 1 di ogni componente polarizzato; le correzioni fatte a mano
+   nel visore si perdono al ricaricamento. Tutto su lato B tranne SW1 (T). **Controllare che la CPL abbia tante righe
    quanti sono i componenti della BOM** (49): ogni designatore mancante è un pezzo non montato.
 3. Gerber: cancellare i vecchi file, poi
    `kicad-cli pcb export gerbers --layers F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts --no-x2 --no-netlist --subtract-soldermask -o gerber/ SmartZigbeeKnob.kicad_pcb`

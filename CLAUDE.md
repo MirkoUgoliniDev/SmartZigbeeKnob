@@ -32,9 +32,10 @@ Se cambia un pin cambiano insieme `Firmware/main/Kconfig.projbuild`, `PCB/genera
 - Mai `genera_pcb.py place` o `route_net`: cancellano lo sbroglio fatto a mano.
 - ESP-IDF resta alla 6.1 e Zigbee alla 1.6.9 senza chiederlo.
 
-## Stato al 2026-11-28 e prossimi passi
+## Stato al 2026-11-29 e prossimi passi
 - Fatto e verificato: schema + PCB (ERC 0, DRC 0, verifica 0/0) con revisione elettrica (Q3, carica 210 mA, rame
   sotto U2) e revisione del layout (via nel pad termico di U1, cucitura lato antenna, C7/C13 avvicinati);
+  riverifica del 29/11: via tolte dai pad SMD di C2, C12, SW6, SW7, R14, R24 (`PCB/scripts/sposta_via_pad.py`), CPL con rotazioni e posizione di J1 corrette per JLCPCB (`PCB/scripts/cpl_jlcpcb.py`, verificata nel visore);
   BOM 29 righe, CPL 49, Gerber zip, STEP; firmware compilato con IDF 6.1 dopo le revisioni; contenitore con
   0 interferenze (torrette 5,5, feritoia USB-C 13x7,5) e 3 tavole PDF/SVG.
 - Prossimi passi: ordine a JLCPCB (README, sezione "Ordinare"), stampa di prova dei 4 STL con prova del cavo
