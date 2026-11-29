@@ -154,8 +154,10 @@ Procedura:
    spunta "assemblaggio THT" oppure lo saldi tu (5 pin, 2 minuti).
 3. Carica `PCB/bom/SmartZigbeeKnob_BOM_JLCPCB.csv` e `PCB/bom/SmartZigbeeKnob_CPL_JLCPCB.csv`
    (49 componenti: controlla che JLCPCB li riconosca tutti, nessuna riga "not found").
-4. Controlla l'anteprima del piazzamento: verifica l'orientamento di U1 (modulo), U2/U3/U5, D1, Q1/Q2,
-   LED1 e dei due JST; se qualcosa è ruotato, correggi con le frecce nella pagina di JLCPCB.
+4. Controlla l'anteprima del piazzamento. La CPL contiene già le correzioni di rotazione e posizione per
+   JLCPCB (`PCB/scripts/cpl_jlcpcb.py`): il pin 1 di ogni modello JLCPCB deve cadere sul segno in serigrafia
+   (U1, U2-U5, Q1-Q3, D1, LED1, J1-J4). Se qualcosa non torna, correggi la CPL e ricaricala: le modifiche
+   fatte nel visore si perdono al ricaricamento.
 5. Le 10 parti Extended costano 3 $ ciascuna una tantum; le Basic sono gratis.
 
 Dopo il montaggio: chiudi **JP1** con una goccia di stagno (altrimenti la batteria non alimenta il circuito),

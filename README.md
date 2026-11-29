@@ -151,8 +151,10 @@ Procedure:
    encoder remains: tick "THT assembly" or solder it yourself (5 pins, 2 minutes).
 3. Upload `PCB/bom/SmartZigbeeKnob_BOM_JLCPCB.csv` and `PCB/bom/SmartZigbeeKnob_CPL_JLCPCB.csv`
    (49 components: check that JLCPCB recognises them all, no "not found" row).
-4. Check the placement preview: verify the orientation of U1 (module), U2/U3/U5, D1, Q1/Q2, LED1 and
-   the two JST connectors; if something is rotated, fix it with the arrows on the JLCPCB page.
+4. Check the placement preview. The CPL already carries the JLCPCB rotation and position corrections
+   (`PCB/scripts/cpl_jlcpcb.py`): pin 1 of every JLCPCB model must sit on the silkscreen mark (U1, U2-U5,
+   Q1-Q3, D1, LED1, J1-J4). If something is off, fix the CPL and upload it again: edits made in the viewer
+   are lost on reload.
 5. The 10 Extended parts cost $3 each, one-off; Basic parts are free.
 
 After assembly: close **JP1** with a drop of solder (otherwise the battery does not power the circuit),

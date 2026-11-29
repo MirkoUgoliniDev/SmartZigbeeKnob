@@ -20,5 +20,6 @@
   assemblaggio a un solo lato (Bottom), encoder THT a mano. Dopo ogni modifica rigenerare BOM, CPL,
   Gerber zip (drill con `--excellon-separate-th`), STEP e render (`render/`).
 - Connettori: J2 con l'imbocco verso il basso (non verso il bordo), J3 con l'imbocco verso il centro.
+- CPL JLCPCB: generarla sempre con `scripts/cpl_jlcpcb.py` (rotazioni lato B, librerie SOT-23, origine di J1), mai con le rotazioni di KiCad.
 - BOM JLCPCB: passare sempre da `scripts/bom_jlcpcb.py` (espande `C1-C3` in `C1,C2,C3`) e verificare che la CPL
   abbia una riga per ogni componente della BOM: il traduttore scarta i designatori che non trova.

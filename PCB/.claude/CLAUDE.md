@@ -14,7 +14,7 @@ che importa `3d/SmartZigbeeKnob_PCB.step`).
 - `SmartZigbeeKnob.kicad_pcb`: sbrogliato a mano e con `scripts/route_one.py`; **mai** `genera_pcb.py place`
   o `route_net` (cancellano lo sbroglio). `genera_pcb.py models` assegna i modelli 3D.
 - `scripts/`: `verifica_schema.py` (ERC + coerenza netlist/firmware/PCB), `aggiungi_*.py`, `sposta_comp.py` e `sposta_via_pad.py`
-  (modifiche mirate alla scheda sbrogliata), `aggiungi_via_gnd.py`, `sistema_serigrafia.py`, `bom_jlcpcb.py`,
+  (modifiche mirate alla scheda sbrogliata), `aggiungi_via_gnd.py`, `sistema_serigrafia.py`, `bom_jlcpcb.py`, `cpl_jlcpcb.py` (CPL con rotazioni e posizione di J1 corrette per JLCPCB),
   `jlc_api.py` (prezzi LCSC).
 - `bom/` (BOM 29 righe, CPL 49 righe), `gerber/` (zip 12 file), `3d/` (STEP completo, modelli Espressif e LCSC),
   `render/`, `tools/` (Freerouting 2.1.0, non piu' usato).
@@ -35,5 +35,5 @@ In Git Bash i nomi rete iniziano con `/`: `MSYS_NO_PATHCONV=1` prima di `route_o
 ## Stato al 2026-11-29
 DRC 0 errori (3 avvisi attesi), 0 non connessi, verifica 0/0, revisione elettrica e del layout applicate,
 riverifica del 29/11 (via tolte dai pad di C2, C12, SW6, SW7, R14, R24 con `scripts/sposta_via_pad.py`;
-pinout LED1 confermato su datasheet e impronta LCSC), file JLCPCB rigenerati. Se KiCad era aperto: chiuderlo senza salvare e riaprirlo (`min_hole_clearance` 0,19).
+pinout LED1 confermato su datasheet e impronta LCSC; CPL corretta con `scripts/cpl_jlcpcb.py` e verificata nel visore JLCPCB), file JLCPCB rigenerati. Se KiCad era aperto: chiuderlo senza salvare e riaprirlo (`min_hole_clearance` 0,19).
 Prossimo passo: ordine a JLCPCB (procedura nel README).
