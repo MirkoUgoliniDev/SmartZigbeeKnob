@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "C:\\Lavori\\ESP-IDF\\SmartZigbeeKnob\\hardware\\SmartZigbeeKnob.kicad_sch")
-		(date "2026-11-28T08:21:07")
+		(source "C:\\Lavori\\ESP-IDF\\SmartZigbeeKnob\\PCB\\SmartZigbeeKnob.kicad_sch")
+		(date "2026-11-29T12:59:17")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")

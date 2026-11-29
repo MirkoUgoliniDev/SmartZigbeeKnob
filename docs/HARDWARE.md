@@ -179,7 +179,7 @@ that can wake the ESP32-C6 from deep sleep. The push closes to GND (internal pul
 | BT1 | LiPo 1S 1000 mAh (e.g. 603450) **with integrated PCM** | **Polarity**: pin 1 of J2 = + ("+" sign on the silkscreen). LiPo cells with JST-PH have leads whose polarity is not standardized: check with a multimeter anyway; if it is reversed Q3 blocks everything and nothing breaks. |
 | SW1 | Bourns PEC11R-4215F-S0024 encoder (LCSC C143790) | 24 detents / 24 pulses, with push button, D-shaft 15 mm (the 4220K with a 20 mm knurled shaft has almost no stock). See note |
 | SW6, SW7 | BOOT and RESET | XKB TS-1187A-B-A-B (LCSC C318884, Basic) |
-| LED1 | SK6812MINI-E (3.2×2.8 mm, LCSC C5149201) | addressable RGB LED **reverse-mounted on the bottom side**: it emits through a 3.0×2.6 mm light hole (corners r 0.3) milled in the PCB toward the light pipe. The hole is drawn on Edge.Cuts at board level by `genera_pcb.py` (constant `LED_HOLE`), in place of the one in the KiCad footprint (3.5×3.1, too close to the pads): do not "Update footprint from library" on LED1, otherwise the large hole comes back. Powered at 3.3 V (spec 3.5 V min, common practice; to be verified on the prototype) |
+| LED1 | SK6812MINI-E (3.2×2.8 mm, LCSC C5149201) | addressable RGB LED **reverse-mounted on the bottom side**: it emits through a 3.0×2.6 mm light hole (corners r 0.3) milled in the PCB toward the light pipe. The hole is drawn on Edge.Cuts at board level by `genera_pcb.py` (constant `LED_HOLE`), in place of the one in the KiCad footprint (3.5×3.1, too close to the pads): do not "Update footprint from library" on LED1, otherwise the large hole comes back. Powered at 3.3 V (OPSCO datasheet Rev 02: VDD 3.7-5.5 V, so below spec; common practice, to be verified on the prototype) |
 | Q2 | AO3401A (P-MOS SOT-23, LCSC C15127, Basic) | cuts the LED power when it is off (powered at idle it would draw ~1 mA) |
 | C | 1 µF on the LED, 10 µF + 100 nF on 3V3 near the module, 4.7 µF in/out of LDO and charger, 1 µF on EN, 100 nF divider, 2× 10 nF encoder | |
 | R | 2× 1 MΩ divider, 2× 4.7 kΩ I2C, 2× 5.1 kΩ CC, 10 kΩ EN, 10 kΩ gate Q1 (discharges VBUS in ~40 ms on unplugging: otherwise VSYS stays on the body diode of Q1 and 3V3 drops below 3.0 V for 150 ms with a low cell), 100 kΩ gate Q2, 2× 1 kΩ encoder series, 4.7 kΩ PROG, 100 kΩ + 150 kΩ VBUS_DET and 82 kΩ + 150 kΩ CHG_DET, 33 Ω LED data | |
@@ -270,3 +270,21 @@ Measurements made with pcbnew on the routed file (dedicated agent), then verifie
   BOOT/RESET (SW6/SW7) under the battery: not needed, the C6's USB Serial/JTAG enters download mode by itself
   with esptool; in an emergency, remove the 4 screws.
 Outcome: DRC 0 errors, 0 unconnected, schematic/PCB check 0/0, CPL 49 rows, enclosure 0 interferences.
+
+## Re-check (2026-11-29)
+
+Full re-run of the checks (ERC, schematic/PCB check, DRC) plus an independent pass with the kicad-happy analyzers
+(schematic, PCB, cross-domain, EMC, Gerber). Pinouts checked against the standard parts: AO3401A (G-S-D),
+MCP73831, RT9080, USBLC6-2SC6, LIS3DH. LED1 was checked against the OPSCO datasheet (Rev 02) and the LCSC/EasyEDA
+footprint that JLCPCB places from: same numbering as the KiCad one (1 GND, 2 DIN, 3 VDD, 4 DOUT), GND on the
+chamfer mark, no rotation correction needed in the CPL.
+- **Open vias inside SMD pads** (solder wicking into the hole): moved just outside the pad with a short B.Cu stub,
+  script `scripts/sposta_via_pad.py` (dry run with `prova`). C2, C12, SW6, SW7 (GND), R14 (I2C_SCL, via now on
+  the existing B.Cu trace, F.Cu zigzag replaced by one segment) and R24 (LED_DATA, via south of the pad).
+  The vias in the thermal pad of U1 stay where they are (intentional).
+- Analyzer reports checked and dismissed: "+3V3 split in two islands" (KiCad connectivity: U1 pin 3 is connected
+  to U3 VOUT; the analyzer is confused by track ends not centered on vias), missing pull-up on STAT (the 82k/150k
+  divider covers all three states), no fiducials (JLCPCB adds them on the panel rails).
+- Left as is: the nearest GND via to the GND pad of U5 is 2.6 mm away; the pad goes straight into the B.Cu plane.
+Outcome: DRC 0 errors, 0 unconnected, schematic/PCB check 0/0; Gerbers, drill, zip, STEP and renders regenerated
+(only copper and PTH drill changed); BOM and CPL unchanged.
